@@ -1,23 +1,37 @@
 local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
 
---========================
--- THỰC ĐƠN
---========================
-
+-- KEY SYSTEM
 local Window = Rayfield:CreateWindow({
-   Tên = "Tu-Sicrip",
+   Name = "Tuấn Sicrip",
    LoadingTitle = "Tuấn Sicrip",
-   LoadingSubtitle = "Trung tâm cao cấp",
+   LoadingSubtitle = "Premium Hub",
 
-   Lưu cấu hình = {
-      Đã bật = false,
+   ConfigurationSaving = {
+      Enabled = false,
    },
 
    Discord = {
-      Đã bật = false,
+      Enabled = false,
    },
 
-   KeySystem = false
+   KeySystem = true,
+
+   KeySettings = {
+      Title = "🔥 Tuấn Sicrip Key",
+      Subtitle = "Nhập Key Để Tiếp Tục",
+      Note = "Liên hệ admin để mua key",
+      FileName = "TuansicripKey",
+      SaveKey = true,
+      GrabKeyFromSite = false,
+
+      Key = {
+         "bo223",
+         "TUAN15K",
+         "VIP2025",
+         "SICRIPVIP",
+         "BANANA75K"
+      }
+   }
 })
 
 local TweenService = game:GetService("TweenService")
@@ -25,10 +39,7 @@ local Players = game:GetService("Players")
 local Player = Players.LocalPlayer
 local PlayerGui = Player:WaitForChild("PlayerGui")
 
---========================
--- Giao diện người dùng đồ họa
---========================
-
+-- GUI
 local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Parent = PlayerGui
 
@@ -48,9 +59,9 @@ TweenService:Create(
     Logo,
     TweenInfo.new(2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
     {Size = UDim2.new(0,400,0,60)}
-):Chơi()
+):Play()
 
--- KHUNG THÔNG
+-- KHUNG THÔNG BÁO
 local WarningFrame = Instance.new("Frame")
 WarningFrame.Parent = ScreenGui
 WarningFrame.Size = UDim2.new(0,550,0,180)
@@ -77,7 +88,7 @@ local CloseCorner = Instance.new("UICorner")
 CloseCorner.CornerRadius = UDim.new(0,8)
 CloseCorner.Parent = CloseButton
 
--- KHUNG TK
+-- KHUNG TK SICRIP
 local AccountFrame = Instance.new("Frame")
 AccountFrame.Parent = WarningFrame
 AccountFrame.Size = UDim2.new(0.75,0,0,38)
@@ -90,7 +101,7 @@ local AccountCorner = Instance.new("UICorner")
 AccountCorner.CornerRadius = UDim.new(0,8)
 AccountCorner.Parent = AccountFrame
 
--- VĂN BẢN TK
+-- CHỮ TK SICRIP
 local AccountText = Instance.new("TextLabel")
 AccountText.Parent = AccountFrame
 AccountText.Size = UDim2.new(1,0,1,0)
@@ -100,7 +111,7 @@ AccountText.Font = Enum.Font.GothamBlack
 AccountText.TextScaled = true
 AccountText.Text = "TK Sicrip: bo Quảng la"
 
-TEXT CẢNH ĐỒNG
+-- TEXT THÔNG BÁO
 local WarningText = Instance.new("TextLabel")
 WarningText.Parent = WarningFrame
 WarningText.Size = UDim2.new(1,-20,1,-80)
@@ -112,109 +123,91 @@ WarningText.TextScaled = true
 WarningText.TextWrapped = true
 WarningText.Text = "Sicrip chỉ dùng cho 1 máy\nNếu dùng quá nhiều máy sẽ bị khóa acc và script"
 
--- ĐÓNG GUI
-hàm cục bộ CloseGui()
-
+-- HÀM ĐÓNG
+local function CloseGui()
     TweenService:Create(
-        Khung cảnh báo,
+        WarningFrame,
         TweenInfo.new(1),
         {BackgroundTransparency = 1}
-    ):Chơi()
+    ):Play()
 
     TweenService:Create(
-        Văn bản cảnh báo,
+        WarningText,
         TweenInfo.new(1),
         {TextTransparency = 1}
-    ):Chơi()
+    ):Play()
 
     TweenService:Create(
-        Văn bản tài khoản,
+        AccountText,
         TweenInfo.new(1),
         {TextTransparency = 1}
-    ):Chơi()
+    ):Play()
 
     TweenService:Create(
         Logo,
         TweenInfo.new(1),
         {TextTransparency = 1}
-    ):Chơi()
+    ):Play()
 
     TweenService:Create(
-        Nút đóng,
+        CloseButton,
         TweenInfo.new(1),
-        {
-            Độ trong suốt của văn bản = 1,
-            Độ trong suốt của nền = 1
-        }
-    ):Chơi()
+        {TextTransparency = 1, BackgroundTransparency = 1}
+    ):Play()
 
-    chờ(1)
+    wait(1)
     ScreenGui:Destroy()
-kết thúc
+end
 
+-- CLICK X
 CloseButton.MouseButton1Click:Connect(function()
     CloseGui()
-kết thúc)
+end)
 
+-- TỰ ĐỘNG ĐÓNG SAU 1 PHÚT
 task.delay(60, function()
-    nếu ScreenGui thì
+    if ScreenGui then
         CloseGui()
-    kết thúc
-kết thúc)
+    end
+end)
 
---========================
 -- TAB 15K
---========================
-
 local Tab15k = Window:CreateTab("🔥 Sicrip 15K", 4483362458)
 
 Tab15k:CreateButton({
-   Tên = "💚 Tập lệnh tải 15K",
-   Callback = hàm()
+   Name = "💚 Load Script 15K",
+   Callback = function()
       loadstring(game:HttpGet("https://raw.githubusercontent.com/LuaCrack/DatThg/main/DatThgV5English"))()
-   kết thúc,
+   end,
 })
 
---========================
 -- TAB 20K
---========================
-
 local Tab20k = Window:CreateTab("💎 Sicrip 20K", 4483362458)
 
 Tab20k:CreateParagraph({
-   Tiêu đề = "🟢 Cao cấp",
-   Content = "Cần phải mua mới để sử dụng"
+   Title = "🟢 Premium",
+   Content = "Cần phải mua mới dùng được"
 })
 
---========================
 -- TAB 25K
---========================
-
 local Tab25k = Window:CreateTab("⚔️ Sicrip 25K", 4483362458)
 
 Tab25k:CreateParagraph({
-   Tiêu đề = "🟢 Cao cấp",
-   Content = "Cần phải mua mới để sử dụng"
+   Title = "🟢 Premium",
+   Content = "Cần phải mua mới dùng được"
 })
 
---========================
--- Chuối Taba
---========================
-
+-- TAB BANANA
 local BananaTab = Window:CreateTab("🍌 Banana 75K", 4483362458)
 
 BananaTab:CreateParagraph({
-   Tiêu đề = "🟢 Cao cấp",
-   Content = "Cần phải mua mới để sử dụng"
+   Title = "🟢 Premium",
+   Content = "Cần phải mua mới dùng được"
 })
 
---========================
--- THÔNG
---========================
-
 Rayfield:Notify({
-   Tiêu đề = "Tu-Sicrip",
-   Nội dung = "Đã tải xong menu!",
-   Thời lượng = 5,
-   Hình ảnh = 4483362458,
+   Title = "Tuấn Sicrip",
+   Content = "Menu Loaded!",
+   Duration = 5,
+   Image = 4483362458,
 })
